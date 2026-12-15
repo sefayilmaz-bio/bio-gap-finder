@@ -1,5 +1,7 @@
 # FikirKöprüsü — Cross-Disciplinary Research Gap, Success Estimator & Action Plan Finder
 
+**Live Demo:** [https://sefayilmaz-bio.github.io/bio-gap-finder/](https://sefayilmaz-bio.github.io/bio-gap-finder/)
+
 **FikirKöprüsü** is a plain-language, clutter-free research ideation tool that answers three direct questions for any pair of biological or computational topics (in Turkish or English):
 
 1. **Has it already been studied?** — Queries **OpenAlex** and **Europe PMC** live to report publication counts for Topic A, Topic B, and their intersection (`A ∩ B`).
@@ -20,4 +22,4 @@ python -m http.server 8000
 
 **All Rights Reserved — Copyright © 2026 Sefa Yılmaz (`@sefayilmaz-bio`).**
 
-See the [LICENSE](./LICENSE) file for full terms. This repository is private and proprietary; copying, modifying, redistributing, or reusing any part of this software or research hypotheses without prior written permission from Sefa Yılmaz is strictly prohibited.
+See the [LICENSE](./LICENSE) file for full terms. Viewing the public repository and interactive web interface for portfolio evaluation or personal study is permitted; copying, modifying, redistributing, or reusing any part of this software or its curated research hypotheses without prior written permission from Sefa Yılmaz is strictly prohibited.
