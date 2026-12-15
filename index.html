@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FikirKöprüsü — Keşfedilmemiş Bilimsel Çapraz Çalışma &amp; Literatür Boşluğu Bulucu</title>
-  <meta name="description" content="Simple, human-friendly cross-disciplinary biology literature gap explorer backed by live Europe PMC search and 6 curated high-potential research hypotheses." />
+  <title>FikirKöprüsü — Çalışılmış mı? · Başarı Yüzdesi · Nasıl Yaparsın?</title>
+  <meta name="description" content="Plain-Turkish cross-disciplinary biology gap analyzer: checks if a topic pair has been studied, estimates success probability, and generates a 4-step action plan." />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,66 +14,92 @@
         <span class="logo" aria-hidden="true">🌉</span>
         <div>
           <h1>FikirKöprüsü</h1>
-          <p class="subtitle">Karmaşık grafikler yok — iki araştırma alanını çaprazla, literatürdeki boşluğu ve teorik mantığı sade Türkçe ile gör.</p>
+          <p class="subtitle">İki konuyu yaz — <strong>çalışılmış mı</strong>, <strong>başarı şansı % kaç</strong> ve <strong>nasıl yaparsın</strong> hemen gör.</p>
         </div>
       </div>
-      <span class="private-badge" title="Özel Araştırma Aracı">🔒 Özel Araştırma</span>
+      <span class="private-badge">🔒 Özel Çalışma</span>
     </div>
   </header>
 
   <main class="container">
-    <!-- SECTION 1: LIVE LITERATURE CROSS-SEARCH -->
+    <!-- SECTION 1: ASK YOUR OWN IDEA -->
     <section class="card search-card" aria-labelledby="searchTitle">
-      <h2 id="searchTitle">1. Kendi Fikrini Test Et (Canlı Europe PMC Literatür Taraması)</h2>
-      <p class="lead">İki farklı biyoloji kavramını aşağıya yaz. Sistem her iki konudaki toplam makaleyi ve <strong>ikisinin birlikte çalışıldığı kesişim makalelerini</strong> canlı olarak bulur.</p>
+      <h2 id="searchTitle">İki Konuyu Çaprazla (Türkçe veya İngilizce Yazabilirsin)</h2>
+      <p class="lead">Aklındaki iki farklı fikri birleştir. Sistem literatürde taranmış yayın var mı diye bakar, başarı yüzdesi tahminini ve 4 adımlı yol haritasını çıkarır.</p>
 
       <div class="search-row">
         <div class="input-group">
-          <label for="termAInput">Kavram A (İngilizce anahtar terim)</label>
-          <input type="text" id="termAInput" value='"plant exosome" OR "plant-derived exosome"' placeholder='örn. "plant exosome"' />
+          <label for="termAInput">1. Konu / Yöntem</label>
+          <input type="text" id="termAInput" value="Bitki eksozomu" placeholder="örn: Bitki eksozomu" />
         </div>
         <div class="cross-symbol" aria-hidden="true">×</div>
         <div class="input-group">
-          <label for="termBInput">Kavram B (İngilizce anahtar terim)</label>
-          <input type="text" id="termBInput" value='"CRISPR" AND "blood-brain barrier"' placeholder='örn. "CRISPR" AND "blood-brain barrier"' />
+          <label for="termBInput">2. Konu / Hedef</label>
+          <input type="text" id="termBInput" value="Beyin CRISPR" placeholder="örn: Beyin CRISPR" />
         </div>
-        <button type="button" id="btnSearch" class="btn btn-primary">Literatürde Tara</button>
+        <button type="button" id="btnSearch" class="btn btn-primary">Analiz Et</button>
       </div>
 
       <div class="chips-row">
-        <span class="chips-label">Hızlı Dene:</span>
-        <button type="button" class="chip" data-a='"plant exosome"' data-b='"CRISPR" AND "blood-brain barrier"'>Bitki Eksozomu × Beyin CRISPR</button>
-        <button type="button" class="chip" data-a='"Dsup" AND "tardigrade"' data-b='"Zea mays" OR "Triticum"'>Tardigrad Dsup × Tahıl</button>
-        <button type="button" class="chip" data-a='"depolymerase" AND "phage"' data-b='"quorum sensing" AND "plant"'>Faj Enzimi × Bitki QS Peptidi</button>
+        <span class="chips-label">Tek Tıkla Dene:</span>
+        <button type="button" class="chip" data-a="Bitki eksozomu" data-b="Beyin CRISPR">Bitki Eksozomu × Beyin CRISPR</button>
+        <button type="button" class="chip" data-a="Tardigrad Dsup" data-b="Mısır poleni">Tardigrad Dsup × Mısır Poleni</button>
+        <button type="button" class="chip" data-a="Faj depolimeraz" data-b="Bitki quorum sensing">Faj Enzimi × Bitki Quorum Sensing</button>
       </div>
 
-      <!-- Live Search Results -->
-      <div id="liveResultBox" class="live-box">
-        <div class="counts-grid">
-          <div class="count-box">
-            <span class="count-lbl">Kavram A Makaleleri</span>
-            <strong class="count-num" id="resCountA">—</strong>
+      <!-- 3 CLEAR ANSWERS -->
+      <div class="answers-grid">
+        <!-- Answer 1: Worked on or not? -->
+        <div class="answer-box">
+          <div class="answer-head">
+            <span class="step-num">1</span>
+            <h3>Üstünde Çalışma Yapılmış mı?</h3>
           </div>
-          <div class="count-box">
-            <span class="count-lbl">Kavram B Makaleleri</span>
-            <strong class="count-num" id="resCountB">—</strong>
+          <div id="statusBadge" class="status-pill">—</div>
+          <p id="statusTitle" class="answer-strong">—</p>
+          <div class="mini-counts">
+            <span>1. Konu: <strong id="resCountA">—</strong></span>
+            <span>2. Konu: <strong id="resCountB">—</strong></span>
+            <span>İkisi Birlikte: <strong id="resCountCross">—</strong></span>
           </div>
-          <div class="count-box count-highlight">
-            <span class="count-lbl">Birlikte Kesişim (A ∩ B)</span>
-            <strong class="count-num" id="resCountCross">—</strong>
-          </div>
+          <div id="apiSourceNote" class="api-note"></div>
         </div>
-        <div id="resVerdict" class="verdict">Canlı tarama için "Literatürde Tara" butonuna basın.</div>
+
+        <!-- Answer 2: Success % -->
+        <div class="answer-box">
+          <div class="answer-head">
+            <span class="step-num">2</span>
+            <h3>Tahmini Başarı Yüzdesi</h3>
+          </div>
+          <div class="pct-row">
+            <strong id="resSuccessPct" class="pct-big">—%</strong>
+            <span class="pct-label">literatür &amp; yöntem uyumu</span>
+          </div>
+          <div class="gauge-track">
+            <div id="resSuccessBar" class="gauge-fill" style="width: 0%"></div>
+          </div>
+          <p id="resSuccessReason" class="answer-text">—</p>
+        </div>
+      </div>
+
+      <!-- Answer 3: How to do it? -->
+      <div class="plan-box">
+        <div class="answer-head">
+          <span class="step-num">3</span>
+          <h3>Yapılmadıysa Nasıl Yaparsın? (Teorik Mantık + 4 Adım)</h3>
+        </div>
+        <p class="theory-callout"><strong>Neden Başarılı Olur? (Teorik Mantığı):</strong> <span id="resTheory">—</span></p>
+        <ol id="resStepsList" class="steps-ol"></ol>
         <div id="resPapers" class="papers-list"></div>
       </div>
     </section>
 
-    <!-- SECTION 2: CURATED UNEXPLORED CROSS-DISCIPLINARY IDEAS -->
+    <!-- SECTION 2: 6 READY-TO-USE UNEXPLORED IDEAS -->
     <section class="ideas-section" aria-labelledby="ideasTitle">
       <div class="section-head">
         <div>
-          <h2 id="ideasTitle">2. Literatürden Çıkarılmış 6 Özgün Çapraz Çalışma Fikri</h2>
-          <p class="lead">2024–2026 güncel yayınlarına dayanarak daha önce neredeyse hiç birleştirilmemiş, teorik altyapısı güçlü ve yayınlanabilir 6 çalışma önerisi.</p>
+          <h2 id="ideasTitle">Hazır 6 Keşfedilmemiş Çalışma Önerisi</h2>
+          <p class="lead">Bunların hepsi 2024–2026 makalelerinden taranıp çıkarıldı. İstediğinin kartındaki <strong>"Yukarıda Test Et"</strong> butonuna basıp detayına bakabilirsin.</p>
         </div>
         <div class="export-actions">
           <button type="button" id="btnExportMD" class="btn btn-outline btn-sm">Özet İndir (MD)</button>
@@ -93,7 +119,7 @@
   </main>
 
   <footer class="footer">
-    <span>FikirKöprüsü · Europe PMC Canlı Literatür API · © 2026 Sefa Yılmaz · Tüm Hakları Saklıdır (All Rights Reserved)</span>
+    <span>FikirKöprüsü · OpenAlex &amp; Europe PMC Literatür Taraması · © 2026 Sefa Yılmaz · Tüm Hakları Saklıdır (All Rights Reserved)</span>
   </footer>
 
   <script src="data.js"></script>
