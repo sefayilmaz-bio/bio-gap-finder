@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FikirKöprüsü — Keşfedilmemiş Bilimsel Çapraz Çalışma &amp; Literatür Boşluğu Bulucu</title>
+  <meta name="description" content="Simple, human-friendly cross-disciplinary biology literature gap explorer backed by live Europe PMC search and 6 curated high-potential research hypotheses." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">🌉</span>
+        <div>
+          <h1>FikirKöprüsü</h1>
+          <p class="subtitle">Karmaşık grafikler yok — iki araştırma alanını çaprazla, literatürdeki boşluğu ve teorik mantığı sade Türkçe ile gör.</p>
+        </div>
+      </div>
+      <span class="private-badge" title="Özel Araştırma Aracı">🔒 Özel Araştırma</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: LIVE LITERATURE CROSS-SEARCH -->
+    <section class="card search-card" aria-labelledby="searchTitle">
+      <h2 id="searchTitle">1. Kendi Fikrini Test Et (Canlı Europe PMC Literatür Taraması)</h2>
+      <p class="lead">İki farklı biyoloji kavramını aşağıya yaz. Sistem her iki konudaki toplam makaleyi ve <strong>ikisinin birlikte çalışıldığı kesişim makalelerini</strong> canlı olarak bulur.</p>
+
+      <div class="search-row">
+        <div class="input-group">
+          <label for="termAInput">Kavram A (İngilizce anahtar terim)</label>
+          <input type="text" id="termAInput" value='"plant exosome" OR "plant-derived exosome"' placeholder='örn. "plant exosome"' />
+        </div>
+        <div class="cross-symbol" aria-hidden="true">×</div>
+        <div class="input-group">
+          <label for="termBInput">Kavram B (İngilizce anahtar terim)</label>
+          <input type="text" id="termBInput" value='"CRISPR" AND "blood-brain barrier"' placeholder='örn. "CRISPR" AND "blood-brain barrier"' />
+        </div>
+        <button type="button" id="btnSearch" class="btn btn-primary">Literatürde Tara</button>
+      </div>
+
+      <div class="chips-row">
+        <span class="chips-label">Hızlı Dene:</span>
+        <button type="button" class="chip" data-a='"plant exosome"' data-b='"CRISPR" AND "blood-brain barrier"'>Bitki Eksozomu × Beyin CRISPR</button>
+        <button type="button" class="chip" data-a='"Dsup" AND "tardigrade"' data-b='"Zea mays" OR "Triticum"'>Tardigrad Dsup × Tahıl</button>
+        <button type="button" class="chip" data-a='"depolymerase" AND "phage"' data-b='"quorum sensing" AND "plant"'>Faj Enzimi × Bitki QS Peptidi</button>
+      </div>
+
+      <!-- Live Search Results -->
+      <div id="liveResultBox" class="live-box">
+        <div class="counts-grid">
+          <div class="count-box">
+            <span class="count-lbl">Kavram A Makaleleri</span>
+            <strong class="count-num" id="resCountA">—</strong>
+          </div>
+          <div class="count-box">
+            <span class="count-lbl">Kavram B Makaleleri</span>
+            <strong class="count-num" id="resCountB">—</strong>
+          </div>
+          <div class="count-box count-highlight">
+            <span class="count-lbl">Birlikte Kesişim (A ∩ B)</span>
+            <strong class="count-num" id="resCountCross">—</strong>
+          </div>
+        </div>
+        <div id="resVerdict" class="verdict">Canlı tarama için "Literatürde Tara" butonuna basın.</div>
+        <div id="resPapers" class="papers-list"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CURATED UNEXPLORED CROSS-DISCIPLINARY IDEAS -->
+    <section class="ideas-section" aria-labelledby="ideasTitle">
+      <div class="section-head">
+        <div>
+          <h2 id="ideasTitle">2. Literatürden Çıkarılmış 6 Özgün Çapraz Çalışma Fikri</h2>
+          <p class="lead">2024–2026 güncel yayınlarına dayanarak daha önce neredeyse hiç birleştirilmemiş, teorik altyapısı güçlü ve yayınlanabilir 6 çalışma önerisi.</p>
+        </div>
+        <div class="export-actions">
+          <button type="button" id="btnExportMD" class="btn btn-outline btn-sm">Özet İndir (MD)</button>
+          <button type="button" id="btnExportCSV" class="btn btn-outline btn-sm">Tablo İndir (CSV)</button>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Kategori filtresi">
+        <button type="button" class="filter-pill active" data-cat="Tümü">Tümü (6)</button>
+        <button type="button" class="filter-pill" data-cat="Bitki & Tarım">Bitki &amp; Tarım</button>
+        <button type="button" class="filter-pill" data-cat="Tıp & Gen Düzenleme">Tıp &amp; Gen Düzenleme</button>
+        <button type="button" class="filter-pill" data-cat="Biyoinformatik & Mikrobiyom">Biyoinformatik &amp; Mikrobiyom</button>
+      </div>
+
+      <div id="ideasStack" class="ideas-stack"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>FikirKöprüsü · Europe PMC Canlı Literatür API · © 2026 Sefa Yılmaz · Tüm Hakları Saklıdır (All Rights Reserved)</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
